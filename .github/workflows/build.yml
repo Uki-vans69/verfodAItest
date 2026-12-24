@@ -1,10 +1,8 @@
 name: Build APK
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   build:
@@ -40,10 +38,11 @@ jobs:
       - name: Build APK
         run: |
           . .venv/bin/activate
-          buildozer android debug
+          yes | buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: VerfodAI-APK
           path: bin/*.apk
+          if-no-files-found: error
